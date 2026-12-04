@@ -179,6 +179,390 @@ namespace CozinhaDigital.Data.Migrations
                             Id = 4,
                             Nome = "Chocolate",
                             UnidadeMedida = "g"
+                        },
+                        new
+                        {
+                            Id = 6,
+                            Nome = "Laranja",
+                            UnidadeMedida = "Unidade"
+                        },
+                        new
+                        {
+                            Id = 7,
+                            Nome = "Limão",
+                            UnidadeMedida = "Unidade"
+                        },
+                        new
+                        {
+                            Id = 8,
+                            Nome = "Maçã",
+                            UnidadeMedida = "Unidade"
+                        },
+                        new
+                        {
+                            Id = 9,
+                            Nome = "Banana",
+                            UnidadeMedida = "Unidade"
+                        },
+                        new
+                        {
+                            Id = 10,
+                            Nome = "Morango",
+                            UnidadeMedida = "Grama"
+                        },
+                        new
+                        {
+                            Id = 11,
+                            Nome = "Pera",
+                            UnidadeMedida = "Unidade"
+                        },
+                        new
+                        {
+                            Id = 12,
+                            Nome = "Ananás",
+                            UnidadeMedida = "Unidade"
+                        },
+                        new
+                        {
+                            Id = 13,
+                            Nome = "Coco ralado",
+                            UnidadeMedida = "Grama"
+                        },
+                        new
+                        {
+                            Id = 14,
+                            Nome = "Leite",
+                            UnidadeMedida = "Mililitro"
+                        },
+                        new
+                        {
+                            Id = 15,
+                            Nome = "Manteiga",
+                            UnidadeMedida = "Grama"
+                        },
+                        new
+                        {
+                            Id = 16,
+                            Nome = "Margarina",
+                            UnidadeMedida = "Grama"
+                        },
+                        new
+                        {
+                            Id = 17,
+                            Nome = "Natas",
+                            UnidadeMedida = "Mililitro"
+                        },
+                        new
+                        {
+                            Id = 18,
+                            Nome = "Iogurte natural",
+                            UnidadeMedida = "Unidade"
+                        },
+                        new
+                        {
+                            Id = 19,
+                            Nome = "Queijo ralado",
+                            UnidadeMedida = "Grama"
+                        },
+                        new
+                        {
+                            Id = 20,
+                            Nome = "Queijo creme",
+                            UnidadeMedida = "Grama"
+                        },
+                        new
+                        {
+                            Id = 21,
+                            Nome = "Leite condensado",
+                            UnidadeMedida = "Grama"
+                        },
+                        new
+                        {
+                            Id = 22,
+                            Nome = "Fermento em pó",
+                            UnidadeMedida = "Grama"
+                        },
+                        new
+                        {
+                            Id = 23,
+                            Nome = "Fermento de padeiro",
+                            UnidadeMedida = "Grama"
+                        },
+                        new
+                        {
+                            Id = 24,
+                            Nome = "Maizena",
+                            UnidadeMedida = "Grama"
+                        },
+                        new
+                        {
+                            Id = 25,
+                            Nome = "Pão ralado",
+                            UnidadeMedida = "Grama"
+                        },
+                        new
+                        {
+                            Id = 26,
+                            Nome = "Bolacha Maria",
+                            UnidadeMedida = "Grama"
+                        },
+                        new
+                        {
+                            Id = 27,
+                            Nome = "Massa folhada",
+                            UnidadeMedida = "Unidade"
+                        },
+                        new
+                        {
+                            Id = 28,
+                            Nome = "Massa quebrada",
+                            UnidadeMedida = "Unidade"
+                        },
+                        new
+                        {
+                            Id = 29,
+                            Nome = "Essência de baunilha",
+                            UnidadeMedida = "Mililitro"
+                        },
+                        new
+                        {
+                            Id = 30,
+                            Nome = "Sal",
+                            UnidadeMedida = "Grama"
+                        },
+                        new
+                        {
+                            Id = 31,
+                            Nome = "Pimenta",
+                            UnidadeMedida = "Grama"
+                        },
+                        new
+                        {
+                            Id = 32,
+                            Nome = "Canela",
+                            UnidadeMedida = "Grama"
+                        },
+                        new
+                        {
+                            Id = 33,
+                            Nome = "Orégãos",
+                            UnidadeMedida = "Grama"
+                        },
+                        new
+                        {
+                            Id = 34,
+                            Nome = "Salsa",
+                            UnidadeMedida = "Grama"
+                        },
+                        new
+                        {
+                            Id = 35,
+                            Nome = "Louro",
+                            UnidadeMedida = "Folha"
+                        },
+                        new
+                        {
+                            Id = 36,
+                            Nome = "Colorau",
+                            UnidadeMedida = "Grama"
+                        },
+                        new
+                        {
+                            Id = 37,
+                            Nome = "Noz-moscada",
+                            UnidadeMedida = "Grama"
+                        },
+                        new
+                        {
+                            Id = 38,
+                            Nome = "Cebola",
+                            UnidadeMedida = "Unidade"
+                        },
+                        new
+                        {
+                            Id = 39,
+                            Nome = "Alho",
+                            UnidadeMedida = "Unidade"
+                        },
+                        new
+                        {
+                            Id = 40,
+                            Nome = "Tomate",
+                            UnidadeMedida = "Unidade"
+                        },
+                        new
+                        {
+                            Id = 41,
+                            Nome = "Cenoura",
+                            UnidadeMedida = "Unidade"
+                        },
+                        new
+                        {
+                            Id = 42,
+                            Nome = "Batata",
+                            UnidadeMedida = "Grama"
+                        },
+                        new
+                        {
+                            Id = 43,
+                            Nome = "Courgette",
+                            UnidadeMedida = "Unidade"
+                        },
+                        new
+                        {
+                            Id = 44,
+                            Nome = "Pimento",
+                            UnidadeMedida = "Unidade"
+                        },
+                        new
+                        {
+                            Id = 45,
+                            Nome = "Brócolos",
+                            UnidadeMedida = "Grama"
+                        },
+                        new
+                        {
+                            Id = 46,
+                            Nome = "Espinafres",
+                            UnidadeMedida = "Grama"
+                        },
+                        new
+                        {
+                            Id = 47,
+                            Nome = "Alface",
+                            UnidadeMedida = "Unidade"
+                        },
+                        new
+                        {
+                            Id = 48,
+                            Nome = "Frango",
+                            UnidadeMedida = "Grama"
+                        },
+                        new
+                        {
+                            Id = 49,
+                            Nome = "Carne de vaca",
+                            UnidadeMedida = "Grama"
+                        },
+                        new
+                        {
+                            Id = 50,
+                            Nome = "Carne picada",
+                            UnidadeMedida = "Grama"
+                        },
+                        new
+                        {
+                            Id = 51,
+                            Nome = "Carne de porco",
+                            UnidadeMedida = "Grama"
+                        },
+                        new
+                        {
+                            Id = 52,
+                            Nome = "Fiambre",
+                            UnidadeMedida = "Grama"
+                        },
+                        new
+                        {
+                            Id = 53,
+                            Nome = "Bacon",
+                            UnidadeMedida = "Grama"
+                        },
+                        new
+                        {
+                            Id = 54,
+                            Nome = "Atum",
+                            UnidadeMedida = "Grama"
+                        },
+                        new
+                        {
+                            Id = 55,
+                            Nome = "Pescada",
+                            UnidadeMedida = "Grama"
+                        },
+                        new
+                        {
+                            Id = 56,
+                            Nome = "Salmão",
+                            UnidadeMedida = "Grama"
+                        },
+                        new
+                        {
+                            Id = 57,
+                            Nome = "Camarão",
+                            UnidadeMedida = "Grama"
+                        },
+                        new
+                        {
+                            Id = 58,
+                            Nome = "Arroz",
+                            UnidadeMedida = "Grama"
+                        },
+                        new
+                        {
+                            Id = 59,
+                            Nome = "Massa",
+                            UnidadeMedida = "Grama"
+                        },
+                        new
+                        {
+                            Id = 60,
+                            Nome = "Esparguete",
+                            UnidadeMedida = "Grama"
+                        },
+                        new
+                        {
+                            Id = 61,
+                            Nome = "Azeite",
+                            UnidadeMedida = "Mililitro"
+                        },
+                        new
+                        {
+                            Id = 62,
+                            Nome = "Óleo",
+                            UnidadeMedida = "Mililitro"
+                        },
+                        new
+                        {
+                            Id = 63,
+                            Nome = "Vinagre",
+                            UnidadeMedida = "Mililitro"
+                        },
+                        new
+                        {
+                            Id = 64,
+                            Nome = "Polpa de tomate",
+                            UnidadeMedida = "Grama"
+                        },
+                        new
+                        {
+                            Id = 65,
+                            Nome = "Feijão",
+                            UnidadeMedida = "Grama"
+                        },
+                        new
+                        {
+                            Id = 66,
+                            Nome = "Grão-de-bico",
+                            UnidadeMedida = "Grama"
+                        },
+                        new
+                        {
+                            Id = 67,
+                            Nome = "Lentilhas",
+                            UnidadeMedida = "Grama"
+                        },
+                        new
+                        {
+                            Id = 68,
+                            Nome = "Mel",
+                            UnidadeMedida = "Grama"
+                        },
+                        new
+                        {
+                            Id = 69,
+                            Nome = "Açúcar em pó",
+                            UnidadeMedida = "Grama"
                         });
                 });
 
