@@ -15,15 +15,17 @@ namespace CozinhaDigital.Services.Interfaces
 
         Task<bool> ValidarAsync(int id);
 
+        Task<bool> RejeitarAsync(int id);
+
         Task<bool> UpdateAsync(Receita receita);
 
         Task<bool> DeleteAsync(int id);
 
         Task<List<Receita>> PesquisarAsync(
-    string? nome,
-    int? categoriaId,
-    string? dificuldade,
-    int? duracaoMaxima,
-    string? ingrediente);
+            string? nome,
+            int? categoriaId,
+            string? dificuldade,
+            int? duracaoMaxima,
+            string? ingrediente);
     }
 }

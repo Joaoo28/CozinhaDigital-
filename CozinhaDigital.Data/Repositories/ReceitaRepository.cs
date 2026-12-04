@@ -14,7 +14,6 @@ namespace CozinhaDigital.Data.Repositories
             _context = context;
         }
 
- 
         public async Task<Receita> CreateAsync(Receita receita)
         {
             foreach (var ingrediente in receita.Ingredientes)
@@ -29,7 +28,6 @@ namespace CozinhaDigital.Data.Repositories
             return receita;
         }
 
-
         public async Task<Receita?> GetByIdAsync(int id)
         {
             return await _context.Receitas
@@ -40,7 +38,6 @@ namespace CozinhaDigital.Data.Repositories
                 .FirstOrDefaultAsync(r => r.Id == id);
         }
 
- 
         public async Task<List<Receita>> GetAllAsync()
         {
             return await _context.Receitas
@@ -50,7 +47,6 @@ namespace CozinhaDigital.Data.Repositories
                     .ThenInclude(ri => ri.Ingrediente)
                 .ToListAsync();
         }
-
 
         public async Task<bool> UpdateAsync(Receita receita)
         {
@@ -69,7 +65,6 @@ namespace CozinhaDigital.Data.Repositories
             receitaExistente.Dificuldade = receita.Dificuldade;
             receitaExistente.DuracaoMinutos = receita.DuracaoMinutos;
             receitaExistente.CategoriaId = receita.CategoriaId;
-
 
             if (receita.ImagemUrl != null)
             {
@@ -92,7 +87,6 @@ namespace CozinhaDigital.Data.Repositories
 
             return true;
         }
-
 
         public async Task<bool> DeleteAsync(int id)
         {
@@ -124,7 +118,7 @@ namespace CozinhaDigital.Data.Repositories
         public async Task<bool> ValidarAsync(int id)
         {
             var receita = await _context.Receitas
-                .FirstOrDefaultAsync(r => r.Id == id);
+                .FirstOrDefaultAsync(r => r.Id == id && !r.Validada);
 
             if (receita == null)
             {
@@ -132,6 +126,23 @@ namespace CozinhaDigital.Data.Repositories
             }
 
             receita.Validada = true;
+
+            await _context.SaveChangesAsync();
+
+            return true;
+        }
+
+        public async Task<bool> RejeitarAsync(int id)
+        {
+            var receita = await _context.Receitas
+                .FirstOrDefaultAsync(r => r.Id == id && !r.Validada);
+
+            if (receita == null)
+            {
+                return false;
+            }
+
+            _context.Receitas.Remove(receita);
 
             await _context.SaveChangesAsync();
 

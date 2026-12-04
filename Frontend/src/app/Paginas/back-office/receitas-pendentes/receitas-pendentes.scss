@@ -138,15 +138,26 @@
   margin: 15px 0;
 }
 
-.icone-receita {
-  font-size: 42px;
-}
-
 .imagem-admin {
-  width: 110px;
+  width: 85px;
   height: 85px;
   object-fit: cover;
-  border-radius: 8px;
+  border-radius: 10px;
+  flex-shrink: 0;
+}
+
+.imagem-sem-foto {
+  width: 85px;
+  height: 85px;
+  border-radius: 10px;
+  background-color: #f0eee9;
+  color: #777;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-size: 11px;
+  flex-shrink: 0;
 }
 
 .descricao,
@@ -183,41 +194,42 @@
 .acoes-cartao {
   display: flex;
   gap: 12px;
-  margin-top: 20px;
+  margin-top: 24px;
 }
 
-.botao-aprovar,
-.botao-eliminar {
-  flex: 1;
-  padding: 14px;
-  border: none;
-  border-radius: 6px;
-  color: white;
-  font-size: 15px;
-  font-weight: bold;
+.acoes-cartao button {
+  min-width: 130px;
+  padding: 11px 20px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
   cursor: pointer;
-  transition: background-color 0.2s;
+  transition: 0.2s ease;
 }
 
 .botao-aprovar {
-  background-color: #315c45;
+  background-color: #397653;
+  color: white;
+  border: 1px solid #397653;
 }
 
-.botao-aprovar:hover {
-  background-color: #234532;
+.botao-aprovar:hover:not(:disabled) {
+  background-color: #2d6042;
 }
 
-.botao-eliminar {
-  background-color: #b83c3c;
+.botao-rejeitar {
+  background-color: white;
+  color: #b94040;
+  border: 1px solid #b94040;
 }
 
-.botao-eliminar:hover {
-  background-color: #962e2e;
+.botao-rejeitar:hover:not(:disabled) {
+  background-color: #b94040;
+  color: white;
 }
 
-.botao-aprovar:disabled,
-.botao-eliminar:disabled {
-  opacity: 0.6;
+.acoes-cartao button:disabled {
+  opacity: 0.5;
   cursor: not-allowed;
 }
 
@@ -300,8 +312,13 @@ footer p {
     flex-direction: column;
   }
 
-  .imagem-admin {
-    width: 85px;
+  .acoes-cartao button {
+    width: 100%;
+  }
+
+  .imagem-admin,
+  .imagem-sem-foto {
+    width: 70px;
     height: 70px;
   }
 }

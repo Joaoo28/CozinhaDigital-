@@ -1,6 +1,6 @@
 
 import { Component, OnInit, ChangeDetectorRef } from '@angular/core';
-import { FormsModule } from '@angular/forms';
+import { FormsModule, NgForm } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
 import { HttpErrorResponse } from '@angular/common/http';
 
@@ -152,7 +152,7 @@ export class SubmeterReceita implements OnInit {
     item.unidade = ingrediente?.unidadeMedida ?? '';
   }
 
-  submeterReceita(): void {
+  submeterReceita(form: NgForm): void {
     this.erro = '';
     this.sucesso = '';
 
@@ -266,7 +266,7 @@ export class SubmeterReceita implements OnInit {
         this.sucesso = resposta.mensagem ||
           'Receita submetida para aprovação com sucesso!';
 
-        this.limparFormulario();
+        this.limparFormulario(form);
         this.carregandoSubmissao = false;
         this.cdr.markForCheck();
       },
@@ -287,7 +287,7 @@ export class SubmeterReceita implements OnInit {
     });
   }
 
-  private limparFormulario(): void {
+  private limparFormulario(form: NgForm): void {
     this.nome = '';
     this.descricao = '';
     this.modoPreparacao = '';
@@ -301,5 +301,15 @@ export class SubmeterReceita implements OnInit {
       quantidade: null,
       unidade: ''
     }];
+
+    form.resetForm({
+      nome: '',
+      descricao: '',
+      modoPreparacao: '',
+      dificuldade: '',
+      duracao: null,
+      categoria: null,
+      imagemUrl: ''
+    });
   }
 }

@@ -11,7 +11,7 @@
     <div class="titulo">
       <span>PAINEL DE ADMINISTRAÇÃO</span>
       <h1>Receitas pendentes</h1>
-      <p>Consulta e aprova as receitas submetidas pelos utilizadores.</p>
+      <p>Consulta, aprova ou rejeita as receitas submetidas pelos utilizadores.</p>
     </div>
 
     <div class="resumo">
@@ -66,7 +66,9 @@
                     [alt]="'Fotografia de ' + receita.nome"
                   >
                 } @else {
-                  <span class="icone-receita">🍽️</span>
+                  <div class="imagem-sem-foto">
+                    Sem fotografia
+                  </div>
                 }
               </div>
 
@@ -114,9 +116,18 @@
                 >
                   {{
                     receitasEmValidacao.has(receita.id)
-                      ? 'A aprovar...'
-                      : '✓ Aprovar receita'
+                      ? 'A processar...'
+                      : 'Aprovar'
                   }}
+                </button>
+
+                <button
+                  type="button"
+                  class="botao-rejeitar"
+                  [disabled]="receitasEmValidacao.has(receita.id)"
+                  (click)="rejeitarReceita(receita.id)"
+                >
+                  Rejeitar
                 </button>
 
               </div>

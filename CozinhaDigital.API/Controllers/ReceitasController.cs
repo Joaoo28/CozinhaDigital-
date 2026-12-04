@@ -18,13 +18,11 @@ namespace CozinhaDigital.API.Controllers
             _receitaService = receitaService;
         }
 
-
         [AllowAnonymous]
         [HttpGet]
         public async Task<IActionResult> GetReceitas()
         {
             var receitas = await _receitaService.GetAllAsync();
-
             return Ok(receitas);
         }
 
@@ -41,7 +39,6 @@ namespace CozinhaDigital.API.Controllers
 
             return Ok(receita);
         }
-
 
         [HttpPost]
         public async Task<IActionResult> CriarReceita(Receita receita)
@@ -71,10 +68,8 @@ namespace CozinhaDigital.API.Controllers
         public async Task<IActionResult> GetReceitasPendentes()
         {
             var receitas = await _receitaService.GetPendentesAsync();
-
             return Ok(receitas);
         }
-
 
         [HttpPut("{id:int}/validar")]
         [Authorize(Roles = "Administrador")]
@@ -90,6 +85,19 @@ namespace CozinhaDigital.API.Controllers
             return NoContent();
         }
 
+        [HttpPut("{id:int}/rejeitar")]
+        [Authorize(Roles = "Administrador")]
+        public async Task<IActionResult> RejeitarReceita(int id)
+        {
+            var rejeitada = await _receitaService.RejeitarAsync(id);
+
+            if (!rejeitada)
+            {
+                return NotFound();
+            }
+
+            return NoContent();
+        }
 
         [HttpPut("{id:int}")]
         [Authorize(Roles = "Administrador")]

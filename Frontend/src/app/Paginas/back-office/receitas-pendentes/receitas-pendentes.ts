@@ -77,10 +77,7 @@ export class ReceitasPendentes implements OnInit {
     this.erro = '';
     this.sucesso = '';
 
-    this.receitasEmValidacao = new Set([
-      ...this.receitasEmValidacao,
-      id
-    ]);
+    this.iniciarOperacao(id);
 
     this.receitaService.validarReceita(id).subscribe({
       next: () => {
@@ -89,20 +86,71 @@ export class ReceitasPendentes implements OnInit {
         this.carregarReceitas();
       },
       error: (erro: HttpErrorResponse) => {
-        if (erro.status === 401) {
-          this.finalizarValidacao(id);
-          this.authenticationService.logout();
-          this.router.navigate(['/login']);
-          return;
-        }
-
-        this.erro = erro.status === 403
-          ? 'Não tens autorização para aprovar receitas.'
-          : 'Não foi possível aprovar a receita.';
-
-        this.finalizarValidacao(id);
+        this.tratarErroOperacao(erro, id, 'aprovar');
       }
     });
+  }
+
+  rejeitarReceita(id: number): void {
+    if (this.receitasEmValidacao.has(id)) {
+      return;
+    }
+
+    const confirmar = window.confirm(
+      'Tens a certeza de que pretendes rejeitar esta receita? Esta ação elimina a submissão pendente.'
+    );
+
+    if (!confirmar) {
+      return;
+    }
+
+    this.erro = '';
+    this.sucesso = '';
+
+    this.iniciarOperacao(id);
+
+    this.receitaService.rejeitarReceita(id).subscribe({
+      next: () => {
+        this.sucesso = 'Receita rejeitada com sucesso!';
+        this.finalizarValidacao(id);
+        this.carregarReceitas();
+      },
+      error: (erro: HttpErrorResponse) => {
+        this.tratarErroOperacao(erro, id, 'rejeitar');
+      }
+    });
+  }
+
+  private iniciarOperacao(id: number): void {
+    this.receitasEmValidacao = new Set([
+      ...this.receitasEmValidacao,
+      id
+    ]);
+    this.cdr.markForCheck();
+  }
+
+  private tratarErroOperacao(
+    erro: HttpErrorResponse,
+    id: number,
+    operacao: string
+  ): void {
+    this.finalizarValidacao(id);
+
+    if (erro.status === 401) {
+      this.authenticationService.logout();
+      this.router.navigate(['/login']);
+      return;
+    }
+
+    if (erro.status === 403) {
+      this.erro = `Não tens autorização para ${operacao} receitas.`;
+    } else if (erro.status === 404) {
+      this.erro = 'A receita já não está pendente ou não foi encontrada.';
+    } else {
+      this.erro = `Não foi possível ${operacao} a receita.`;
+    }
+
+    this.cdr.markForCheck();
   }
 
   private finalizarValidacao(id: number): void {

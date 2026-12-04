@@ -1,4 +1,4 @@
-```html
+
 <div class="pagina-registo">
 
   <div class="caixa-registo">
@@ -79,5 +79,29 @@
           {{ erro }}
         </div>
       }
+      @if (sucesso) {
+  <div class="alert alert-success mt-3" role="status">
+    {{ sucesso }}
+  </div>
+}
+
+<button
+  type="submit"
+  class="btn btn-success w-100 mt-2"
+  [disabled]="formRegisto.invalid || carregando"
+>
+  {{ carregando ? 'A criar conta...' : 'Criar conta' }}
+</button>
+
+<p class="text-center mt-3">
+  Já tens conta?
+  <a href="/login">Iniciar sessão</a>
+</p>
+
+<p class="text-center mt-2">
+  <a href="/">Voltar à página principal</a>
+</p>
+
+</form>
 
      

@@ -157,6 +157,14 @@ export class ReceitaService {
     );
   }
 
+  rejeitarReceita(id: number): Observable<void> {
+    return this.http.put<void>(
+      `${this.apiUrl}/${id}/rejeitar`,
+      null,
+      { headers: this.obterHeaders() }
+    );
+  }
+
   eliminarReceita(id: number): Observable<void> {
     return this.http.delete<void>(
       `${this.apiUrl}/${id}`,
@@ -178,11 +186,11 @@ export class ReceitaService {
     );
   }
   eliminarComentario(id: number): Observable<void> {
-  return this.http.delete<void>(
-    `${this.baseUrl}/comentarios/${id}`,
-    { headers: this.obterHeaders() }
-  );
-  } 
+    return this.http.delete<void>(
+      `${this.baseUrl}/comentarios/${id}`,
+      { headers: this.obterHeaders() }
+    );
+  }
 
   listarAvaliacoes(receitaId: number): Observable<Avaliacao[]> {
     return this.http.get<Avaliacao[]>(

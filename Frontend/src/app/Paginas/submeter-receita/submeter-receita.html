@@ -1,4 +1,4 @@
-```html
+
 <div class="pagina-submeter">
 
   <header class="cabecalho">
@@ -14,7 +14,7 @@
       <p>Partilha os teus conhecimentos culinários com a nossa comunidade.</p>
     </div>
 
-    <form #formReceita="ngForm" class="formulario" (ngSubmit)="submeterReceita()">
+    <form #formReceita="ngForm" class="formulario" (ngSubmit)="submeterReceita(formReceita)">
 
       <section class="secao-formulario card mb-4">
         <div class="card-body">
@@ -27,6 +27,7 @@
               id="nome"
               type="text"
               class="form-control"
+              [class.is-invalid]="formReceita.submitted && campoNome.invalid"
               name="nome"
               [(ngModel)]="nome"
               placeholder="Ex.: Bolo de chocolate"
@@ -36,7 +37,7 @@
               #campoNome="ngModel"
             >
 
-            @if (campoNome.invalid && campoNome.touched) {
+            @if (formReceita.submitted && campoNome.invalid) {
               <p class="text-danger mt-1 mb-0">
                 O nome deve ter entre 2 e 150 caracteres.
               </p>
@@ -48,6 +49,7 @@
             <textarea
               id="descricao"
               class="form-control"
+              [class.is-invalid]="formReceita.submitted && campoDescricao.invalid"
               name="descricao"
               [(ngModel)]="descricao"
               placeholder="Descreve brevemente a tua receita..."
@@ -57,7 +59,7 @@
               #campoDescricao="ngModel"
             ></textarea>
 
-            @if (campoDescricao.invalid && campoDescricao.touched) {
+            @if (formReceita.submitted && campoDescricao.invalid) {
               <p class="text-danger mt-1 mb-0">
                 A descrição é obrigatória e não pode ultrapassar 1000 caracteres.
               </p>
@@ -74,6 +76,7 @@
               id="imagemUrl"
               type="url"
               class="form-control"
+              [class.is-invalid]="formReceita.submitted && imagemUrl.trim() !== '' && !imagemUrlValida"
               name="imagemUrl"
               [(ngModel)]="imagemUrl"
               placeholder="https://exemplo.com/imagem.jpg"
@@ -88,13 +91,12 @@
               @if (imagemUrlValida) {
                 <div class="preview-imagem mt-3">
                   <p>Pré-visualização da fotografia:</p>
-
                   <img
                     [src]="imagemUrl"
                     [alt]="'Fotografia de ' + nome"
                   >
                 </div>
-              } @else {
+              } @else if (formReceita.submitted) {
                 <p class="text-danger mt-1">
                   Introduz um endereço válido iniciado por http:// ou https://.
                 </p>
@@ -110,6 +112,7 @@
               <select
                 id="dificuldade"
                 class="form-select"
+                [class.is-invalid]="formReceita.submitted && campoDificuldade.invalid"
                 name="dificuldade"
                 [(ngModel)]="dificuldade"
                 required
@@ -121,7 +124,7 @@
                 <option value="Difícil">Difícil</option>
               </select>
 
-              @if (campoDificuldade.invalid && campoDificuldade.touched) {
+              @if (formReceita.submitted && campoDificuldade.invalid) {
                 <p class="text-danger mt-1 mb-0">
                   Seleciona uma dificuldade.
                 </p>
@@ -135,6 +138,7 @@
                 id="duracao"
                 type="number"
                 class="form-control"
+                [class.is-invalid]="formReceita.submitted && campoDuracao.invalid"
                 name="duracao"
                 [(ngModel)]="duracaoMinutos"
                 min="1"
@@ -144,7 +148,7 @@
                 #campoDuracao="ngModel"
               >
 
-              @if (campoDuracao.invalid && campoDuracao.touched) {
+              @if (formReceita.submitted && campoDuracao.invalid) {
                 <p class="text-danger mt-1 mb-0">
                   Introduz um número inteiro superior a zero.
                 </p>
@@ -159,6 +163,7 @@
             <select
               id="categoria"
               class="form-select"
+              [class.is-invalid]="formReceita.submitted && campoCategoria.invalid"
               name="categoria"
               [(ngModel)]="categoriaId"
               required
@@ -179,7 +184,7 @@
               }
             </select>
 
-            @if (campoCategoria.invalid && campoCategoria.touched) {
+            @if (formReceita.submitted && campoCategoria.invalid) {
               <p class="text-danger mt-1 mb-0">
                 Seleciona uma categoria.
               </p>
@@ -238,10 +243,12 @@
                 <select
                   [id]="'ingrediente-' + i"
                   class="form-select"
+                  [class.is-invalid]="formReceita.submitted && campoIngrediente.invalid"
                   [name]="'ingrediente-' + i"
                   [(ngModel)]="item.ingredienteId"
                   (ngModelChange)="atualizarUnidade(i)"
                   required
+                  #campoIngrediente="ngModel"
                 >
                   <option [ngValue]="null">Selecionar ingrediente</option>
 
@@ -251,6 +258,12 @@
                     </option>
                   }
                 </select>
+
+                @if (formReceita.submitted && campoIngrediente.invalid) {
+                  <p class="text-danger mt-1 mb-0">
+                    Seleciona um ingrediente.
+                  </p>
+                }
               </div>
 
               <div class="campo campo-quantidade col-md-3">
@@ -262,13 +275,21 @@
                   [id]="'quantidade-' + i"
                   type="number"
                   class="form-control"
+                  [class.is-invalid]="formReceita.submitted && campoQuantidade.invalid"
                   [name]="'quantidade-' + i"
                   [(ngModel)]="item.quantidade"
                   min="0.001"
                   step="0.001"
                   placeholder="Ex.: 200"
                   required
+                  #campoQuantidade="ngModel"
                 >
+
+                @if (formReceita.submitted && campoQuantidade.invalid) {
+                  <p class="text-danger mt-1 mb-0">
+                    Introduz uma quantidade válida.
+                  </p>
+                }
               </div>
 
               <div class="campo campo-unidade col-md-3">
@@ -280,11 +301,19 @@
                   [id]="'unidade-' + i"
                   type="text"
                   class="form-control"
+                  [class.is-invalid]="formReceita.submitted && campoUnidade.invalid"
                   [name]="'unidade-' + i"
                   [(ngModel)]="item.unidade"
                   placeholder="Ex.: g"
                   required
+                  #campoUnidade="ngModel"
                 >
+
+                @if (formReceita.submitted && campoUnidade.invalid) {
+                  <p class="text-danger mt-1 mb-0">
+                    Introduz a unidade.
+                  </p>
+                }
               </div>
 
               <div class="col-md-2">
@@ -318,6 +347,7 @@
             <textarea
               id="modoPreparacao"
               class="form-control"
+              [class.is-invalid]="formReceita.submitted && campoPreparacao.invalid"
               name="modoPreparacao"
               [(ngModel)]="modoPreparacao"
               placeholder="Explica passo a passo como preparar a receita..."
@@ -327,7 +357,7 @@
               #campoPreparacao="ngModel"
             ></textarea>
 
-            @if (campoPreparacao.invalid && campoPreparacao.touched) {
+            @if (formReceita.submitted && campoPreparacao.invalid) {
               <p class="text-danger mt-1 mb-0">
                 O modo de preparação é obrigatório e não pode ultrapassar 5000 caracteres.
               </p>
@@ -363,9 +393,7 @@
             carregandoCategorias ||
             carregandoIngredientes ||
             categorias.length === 0 ||
-            ingredientes.length === 0 ||
-            formReceita.invalid ||
-            (imagemUrl.trim() !== '' && !imagemUrlValida)
+            ingredientes.length === 0
           "
         >
           {{ carregandoSubmissao ? 'A submeter receita...' : 'Submeter receita' }}

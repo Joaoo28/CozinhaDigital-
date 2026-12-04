@@ -14,8 +14,7 @@ namespace CozinhaDigital.Services.Implementations
             _receitaRepository = receitaRepository;
         }
 
-        public async Task<Receita> CreateAsync(
-     Receita receita, int utilizadorId)
+        public async Task<Receita> CreateAsync(Receita receita, int utilizadorId)
         {
             receita.Id = 0;
             receita.UtilizadorId = utilizadorId;
@@ -25,6 +24,7 @@ namespace CozinhaDigital.Services.Implementations
 
             return await _receitaRepository.CreateAsync(receita);
         }
+
         public async Task<Receita?> GetByIdAsync(int id)
         {
             return await _receitaRepository.GetByIdAsync(id);
@@ -33,6 +33,21 @@ namespace CozinhaDigital.Services.Implementations
         public async Task<List<Receita>> GetAllAsync()
         {
             return await _receitaRepository.GetAllAsync();
+        }
+
+        public async Task<List<Receita>> GetPendentesAsync()
+        {
+            return await _receitaRepository.GetPendentesAsync();
+        }
+
+        public async Task<bool> ValidarAsync(int id)
+        {
+            return await _receitaRepository.ValidarAsync(id);
+        }
+
+        public async Task<bool> RejeitarAsync(int id)
+        {
+            return await _receitaRepository.RejeitarAsync(id);
         }
 
         public async Task<bool> UpdateAsync(Receita receita)
@@ -44,22 +59,13 @@ namespace CozinhaDigital.Services.Implementations
         {
             return await _receitaRepository.DeleteAsync(id);
         }
-        public async Task<List<Receita>> GetPendentesAsync()
-        {
-            return await _receitaRepository.GetPendentesAsync();
-        }
-
-        public async Task<bool> ValidarAsync(int id)
-        {
-            return await _receitaRepository.ValidarAsync(id);
-        }
 
         public async Task<List<Receita>> PesquisarAsync(
-    string? nome,
-    int? categoriaId,
-    string? dificuldade,
-    int? duracaoMaxima,
-    string? ingrediente)
+            string? nome,
+            int? categoriaId,
+            string? dificuldade,
+            int? duracaoMaxima,
+            string? ingrediente)
         {
             return await _receitaRepository.PesquisarAsync(
                 nome,
