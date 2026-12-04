@@ -1,0 +1,76 @@
+```html
+<div class="pagina-login">
+
+  <div class="caixa-login">
+
+    <h1>CozinhaDigital 🍴</h1>
+    <h2>Iniciar sessão</h2>
+
+    <form #formLogin="ngForm" (ngSubmit)="entrar()">
+
+      <div class="mb-3">
+        <label for="email" class="form-label">Email</label>
+
+        <input
+          id="email"
+          type="email"
+          class="form-control"
+          name="email"
+          [(ngModel)]="email"
+          placeholder="O teu email"
+          required
+          email
+          #campoEmail="ngModel"
+        >
+
+        @if (campoEmail.invalid && campoEmail.touched) {
+          <p class="text-danger mt-1 mb-0">
+            Introduz um endereço de email válido.
+          </p>
+        }
+      </div>
+
+      <div class="mb-3">
+        <label for="password" class="form-label">Palavra-passe</label>
+
+        <input
+          id="password"
+          type="password"
+          class="form-control"
+          name="password"
+          [(ngModel)]="password"
+          placeholder="A tua palavra-passe"
+          required
+          #campoPassword="ngModel"
+        >
+
+        @if (campoPassword.invalid && campoPassword.touched) {
+          <p class="text-danger mt-1 mb-0">
+            A palavra-passe é obrigatória.
+          </p>
+        }
+      </div>
+
+      @if (erro) {
+        <div class="alert alert-danger mt-3" role="alert">
+          {{ erro }}
+        </div>
+      }
+
+      <button
+        type="submit"
+        class="btn btn-success w-100 mt-2"
+        [disabled]="carregando || formLogin.invalid"
+      >
+        {{ carregando ? 'A entrar...' : 'Entrar' }}
+      </button>
+
+    </form>
+
+    <p class="mt-3 mb-1">Ainda não tens conta?</p>
+    <a routerLink="/registo">Criar conta</a>
+
+  </div>
+
+</div>
+```

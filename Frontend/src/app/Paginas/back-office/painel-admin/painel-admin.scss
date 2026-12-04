@@ -1,0 +1,136 @@
+
+.pagina-backoffice {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: #f8f7f3;
+}
+
+.cabecalho {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 22px 7%;
+  background: #fff;
+  border-bottom: 1px solid #e8e5dc;
+}
+
+.logo {
+  color: #355b42;
+  font-size: 22px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.voltar {
+  color: #355b42;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.conteudo {
+  width: 86%;
+  max-width: 1150px;
+  margin: 55px auto;
+  flex: 1;
+}
+
+.titulo {
+  margin-bottom: 40px;
+}
+
+.titulo span {
+  color: #64816a;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.titulo h1 {
+  color: #263d2d;
+  font-size: 34px;
+  margin: 12px 0;
+}
+
+.titulo p {
+  color: #777;
+  font-size: 16px;
+}
+
+.cartoes-admin {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.cartao-admin {
+  display: flex;
+  flex-direction: column;
+  padding: 30px 25px;
+  min-height: 270px;
+  background: #fff;
+  border: 1px solid #e8e5dc;
+  border-radius: 15px;
+  text-decoration: none;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.cartao-admin:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+}
+
+.icone {
+  font-size: 35px;
+  margin-bottom: 18px;
+}
+
+.cartao-admin h2 {
+  color: #355b42;
+  font-size: 21px;
+  margin-bottom: 12px;
+}
+
+.cartao-admin p {
+  color: #777;
+  line-height: 1.6;
+  flex: 1;
+}
+
+.cartao-admin span {
+  color: #64816a;
+  font-weight: 700;
+  margin-top: 20px;
+}
+
+footer {
+  padding: 22px;
+  text-align: center;
+  background: #fff;
+  color: #888;
+}
+
+@media (max-width: 850px) {
+  .cartoes-admin {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 550px) {
+  .cartoes-admin {
+    grid-template-columns: 1fr;
+  }
+
+  .cabecalho {
+    padding: 18px 5%;
+  }
+
+  .titulo h1 {
+    font-size: 27px;
+  }
+
+  .conteudo {
+    width: 90%;
+    margin: 35px auto;
+  }
+}

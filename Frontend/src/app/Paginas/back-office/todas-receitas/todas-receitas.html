@@ -1,0 +1,139 @@
+
+<div class="pagina-backoffice">
+
+  <header class="cabecalho">
+    <a routerLink="/" class="logo">CozinhaDigital 🍴</a>
+    <a routerLink="/back-office" class="voltar">Voltar ao painel</a>
+  </header>
+
+  <main class="conteudo">
+
+    <div class="titulo">
+      <span>PAINEL DE ADMINISTRAÇÃO</span>
+      <h1>Todas as receitas</h1>
+      <p>Consulta e gere todas as receitas aprovadas na plataforma.</p>
+    </div>
+
+    <div class="resumo">
+      <div>
+        <span>Total de receitas aprovadas</span>
+        <p>Receitas publicadas na CozinhaDigital</p>
+      </div>
+      <strong>{{ receitas.length }}</strong>
+    </div>
+
+    @if (carregando) {
+      <p class="mensagem">A carregar receitas...</p>
+    }
+
+    @if (erro) {
+      <p class="erro" role="alert">{{ erro }}</p>
+    }
+
+    @if (sucesso) {
+      <p class="sucesso" role="status">{{ sucesso }}</p>
+    }
+
+    @if (!carregando && !erro && receitas.length === 0) {
+      <div class="sem-receitas">
+        <span>✓</span>
+        <h2>Não existem receitas!</h2>
+        <p>De momento, não existem receitas aprovadas para gerir.</p>
+      </div>
+    }
+
+    @if (receitas.length > 0) {
+      <section class="secao-lista">
+
+        <h2>Receitas aprovadas</h2>
+
+        <div class="lista-receitas">
+
+          @for (receita of receitas; track receita.id) {
+
+            <article class="cartao-receita">
+
+              <div class="topo-cartao">
+                <div>
+                  <span class="estado-aprovado">✓ Receita aprovada</span>
+                  <h2>{{ receita.nome }}</h2>
+                </div>
+
+                @if (receita.imagemUrl) {
+                  <img
+                    class="imagem-admin"
+                    [src]="receita.imagemUrl"
+                    [alt]="'Fotografia de ' + receita.nome"
+                  >
+                } @else {
+                  <span class="icone-receita">🍽️</span>
+                }
+              </div>
+
+              <p class="descricao">{{ receita.descricao }}</p>
+
+              <div class="informacoes">
+                <span>⭐ {{ receita.dificuldade }}</span>
+                <span>🕒 {{ receita.duracaoMinutos }} minutos</span>
+                <span>
+                  Categoria: {{ receita.categoria?.nome || 'Sem categoria' }}
+                </span>
+              </div>
+
+              <div class="separador"></div>
+
+              <h3>Ingredientes</h3>
+
+              @if (receita.ingredientes && receita.ingredientes.length > 0) {
+                <ul>
+                  @for (item of receita.ingredientes; track item.id) {
+                    <li>
+                      {{ item.ingrediente?.nome || 'Ingrediente' }}
+                      — {{ item.quantidade }} {{ item.unidade }}
+                    </li>
+                  }
+                </ul>
+              } @else {
+                <p>Sem ingredientes registados.</p>
+              }
+
+              <div class="separador"></div>
+
+              <h3>Modo de preparação</h3>
+              <p class="preparacao">
+                {{ receita.modoPreparacao || 'Sem modo de preparação registado.' }}
+              </p>
+
+              <div class="acoes-cartao">
+
+                <button
+                  type="button"
+                  class="botao-eliminar"
+                  [disabled]="receitasEmEliminacao.has(receita.id)"
+                  (click)="eliminarReceita(receita)"
+                >
+                  {{
+                    receitasEmEliminacao.has(receita.id)
+                      ? 'A eliminar...'
+                      : 'Eliminar receita'
+                  }}
+                </button>
+
+              </div>
+
+            </article>
+
+          }
+
+        </div>
+
+      </section>
+    }
+
+  </main>
+
+  <footer>
+    <p>© 2026 CozinhaDigital - Todos os direitos reservados.</p>
+  </footer>
+
+</div>

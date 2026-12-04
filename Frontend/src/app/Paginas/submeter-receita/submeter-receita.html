@@ -1,0 +1,384 @@
+```html
+<div class="pagina-submeter">
+
+  <header class="cabecalho">
+    <a routerLink="/" class="logo">CozinhaDigital 🍴</a>
+    <a routerLink="/" class="voltar">Voltar à página principal</a>
+  </header>
+
+  <main class="conteudo">
+
+    <div class="titulo">
+      <span>PARTILHA AS TUAS RECEITAS</span>
+      <h1>Submeter uma receita</h1>
+      <p>Partilha os teus conhecimentos culinários com a nossa comunidade.</p>
+    </div>
+
+    <form #formReceita="ngForm" class="formulario" (ngSubmit)="submeterReceita()">
+
+      <section class="secao-formulario card mb-4">
+        <div class="card-body">
+
+          <h2 class="card-title mb-4">Informações da receita</h2>
+
+          <div class="mb-3">
+            <label for="nome" class="form-label">Nome da receita</label>
+            <input
+              id="nome"
+              type="text"
+              class="form-control"
+              name="nome"
+              [(ngModel)]="nome"
+              placeholder="Ex.: Bolo de chocolate"
+              minlength="2"
+              maxlength="150"
+              required
+              #campoNome="ngModel"
+            >
+
+            @if (campoNome.invalid && campoNome.touched) {
+              <p class="text-danger mt-1 mb-0">
+                O nome deve ter entre 2 e 150 caracteres.
+              </p>
+            }
+          </div>
+
+          <div class="mb-3">
+            <label for="descricao" class="form-label">Descrição</label>
+            <textarea
+              id="descricao"
+              class="form-control"
+              name="descricao"
+              [(ngModel)]="descricao"
+              placeholder="Descreve brevemente a tua receita..."
+              rows="3"
+              maxlength="1000"
+              required
+              #campoDescricao="ngModel"
+            ></textarea>
+
+            @if (campoDescricao.invalid && campoDescricao.touched) {
+              <p class="text-danger mt-1 mb-0">
+                A descrição é obrigatória e não pode ultrapassar 1000 caracteres.
+              </p>
+            }
+          </div>
+
+          <div class="mb-3 campo-imagem">
+            <label for="imagemUrl" class="form-label">
+              Fotografia da receita
+              <span class="opcional">(Opcional)</span>
+            </label>
+
+            <input
+              id="imagemUrl"
+              type="url"
+              class="form-control"
+              name="imagemUrl"
+              [(ngModel)]="imagemUrl"
+              placeholder="https://exemplo.com/imagem.jpg"
+              maxlength="2048"
+            >
+
+            <p class="form-text">
+              Introduz o endereço direto da fotografia que pretendes apresentar na receita.
+            </p>
+
+            @if (imagemUrl.trim()) {
+              @if (imagemUrlValida) {
+                <div class="preview-imagem mt-3">
+                  <p>Pré-visualização da fotografia:</p>
+
+                  <img
+                    [src]="imagemUrl"
+                    [alt]="'Fotografia de ' + nome"
+                  >
+                </div>
+              } @else {
+                <p class="text-danger mt-1">
+                  Introduz um endereço válido iniciado por http:// ou https://.
+                </p>
+              }
+            }
+          </div>
+
+          <div class="row g-3 mb-3">
+
+            <div class="col-md-6">
+              <label for="dificuldade" class="form-label">Dificuldade</label>
+
+              <select
+                id="dificuldade"
+                class="form-select"
+                name="dificuldade"
+                [(ngModel)]="dificuldade"
+                required
+                #campoDificuldade="ngModel"
+              >
+                <option value="">Selecionar dificuldade</option>
+                <option value="Fácil">Fácil</option>
+                <option value="Média">Média</option>
+                <option value="Difícil">Difícil</option>
+              </select>
+
+              @if (campoDificuldade.invalid && campoDificuldade.touched) {
+                <p class="text-danger mt-1 mb-0">
+                  Seleciona uma dificuldade.
+                </p>
+              }
+            </div>
+
+            <div class="col-md-6">
+              <label for="duracao" class="form-label">Duração (minutos)</label>
+
+              <input
+                id="duracao"
+                type="number"
+                class="form-control"
+                name="duracao"
+                [(ngModel)]="duracaoMinutos"
+                min="1"
+                step="1"
+                placeholder="Ex.: 45"
+                required
+                #campoDuracao="ngModel"
+              >
+
+              @if (campoDuracao.invalid && campoDuracao.touched) {
+                <p class="text-danger mt-1 mb-0">
+                  Introduz um número inteiro superior a zero.
+                </p>
+              }
+            </div>
+
+          </div>
+
+          <div class="mb-3">
+            <label for="categoria" class="form-label">Categoria</label>
+
+            <select
+              id="categoria"
+              class="form-select"
+              name="categoria"
+              [(ngModel)]="categoriaId"
+              required
+              #campoCategoria="ngModel"
+            >
+              <option [ngValue]="null">
+                @if (carregandoCategorias) {
+                  A carregar categorias...
+                } @else {
+                  Selecionar categoria
+                }
+              </option>
+
+              @for (categoria of categorias; track categoria.id) {
+                <option [ngValue]="categoria.id">
+                  {{ categoria.nome }}
+                </option>
+              }
+            </select>
+
+            @if (campoCategoria.invalid && campoCategoria.touched) {
+              <p class="text-danger mt-1 mb-0">
+                Seleciona uma categoria.
+              </p>
+            }
+
+            @if (!carregandoCategorias && categorias.length === 0) {
+              <p class="text-danger mt-1">
+                Não existem categorias disponíveis.
+              </p>
+            }
+          </div>
+
+        </div>
+      </section>
+
+      <section class="secao-formulario card mb-4">
+        <div class="card-body">
+
+          <div class="titulo-secao d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4">
+            <div>
+              <h2>Ingredientes</h2>
+              <p>Adiciona os ingredientes e respetivas quantidades.</p>
+            </div>
+
+            <button
+              type="button"
+              class="btn btn-outline-success"
+              (click)="adicionarIngrediente()"
+              [disabled]="carregandoIngredientes || ingredientes.length === 0"
+            >
+              + Adicionar
+            </button>
+          </div>
+
+          @if (carregandoIngredientes) {
+            <div class="alert alert-info">
+              A carregar ingredientes...
+            </div>
+          }
+
+          @if (!carregandoIngredientes && ingredientes.length === 0) {
+            <div class="alert alert-warning">
+              Não existem ingredientes disponíveis.
+            </div>
+          }
+
+          @for (item of ingredientesSelecionados; track $index; let i = $index) {
+
+            <div class="linha-ingrediente row g-3 align-items-end mb-3">
+
+              <div class="campo col-md-4">
+                <label [for]="'ingrediente-' + i" class="form-label">
+                  Ingrediente
+                </label>
+
+                <select
+                  [id]="'ingrediente-' + i"
+                  class="form-select"
+                  [name]="'ingrediente-' + i"
+                  [(ngModel)]="item.ingredienteId"
+                  (ngModelChange)="atualizarUnidade(i)"
+                  required
+                >
+                  <option [ngValue]="null">Selecionar ingrediente</option>
+
+                  @for (ingrediente of ingredientes; track ingrediente.id) {
+                    <option [ngValue]="ingrediente.id">
+                      {{ ingrediente.nome }}
+                    </option>
+                  }
+                </select>
+              </div>
+
+              <div class="campo campo-quantidade col-md-3">
+                <label [for]="'quantidade-' + i" class="form-label">
+                  Quantidade
+                </label>
+
+                <input
+                  [id]="'quantidade-' + i"
+                  type="number"
+                  class="form-control"
+                  [name]="'quantidade-' + i"
+                  [(ngModel)]="item.quantidade"
+                  min="0.001"
+                  step="0.001"
+                  placeholder="Ex.: 200"
+                  required
+                >
+              </div>
+
+              <div class="campo campo-unidade col-md-3">
+                <label [for]="'unidade-' + i" class="form-label">
+                  Unidade
+                </label>
+
+                <input
+                  [id]="'unidade-' + i"
+                  type="text"
+                  class="form-control"
+                  [name]="'unidade-' + i"
+                  [(ngModel)]="item.unidade"
+                  placeholder="Ex.: g"
+                  required
+                >
+              </div>
+
+              <div class="col-md-2">
+                <button
+                  type="button"
+                  class="btn btn-outline-danger w-100"
+                  (click)="removerIngrediente(i)"
+                  [attr.aria-label]="'Remover ingrediente ' + (i + 1)"
+                >
+                  Remover
+                </button>
+              </div>
+
+            </div>
+
+          }
+
+        </div>
+      </section>
+
+      <section class="secao-formulario card mb-4">
+        <div class="card-body">
+
+          <h2 class="card-title mb-4">Modo de preparação</h2>
+
+          <div class="mb-3">
+            <label for="modoPreparacao" class="form-label">
+              Passos da preparação
+            </label>
+
+            <textarea
+              id="modoPreparacao"
+              class="form-control"
+              name="modoPreparacao"
+              [(ngModel)]="modoPreparacao"
+              placeholder="Explica passo a passo como preparar a receita..."
+              rows="7"
+              maxlength="5000"
+              required
+              #campoPreparacao="ngModel"
+            ></textarea>
+
+            @if (campoPreparacao.invalid && campoPreparacao.touched) {
+              <p class="text-danger mt-1 mb-0">
+                O modo de preparação é obrigatório e não pode ultrapassar 5000 caracteres.
+              </p>
+            }
+          </div>
+
+        </div>
+      </section>
+
+      @if (erro) {
+        <div class="alert alert-danger" role="alert">
+          {{ erro }}
+        </div>
+      }
+
+      @if (sucesso) {
+        <div class="alert alert-success" role="status">
+          {{ sucesso }}
+        </div>
+      }
+
+      <div class="rodape-formulario">
+
+        <p>
+          A receita será enviada para aprovação do administrador.
+        </p>
+
+        <button
+          type="submit"
+          class="btn btn-success w-100"
+          [disabled]="
+            carregandoSubmissao ||
+            carregandoCategorias ||
+            carregandoIngredientes ||
+            categorias.length === 0 ||
+            ingredientes.length === 0 ||
+            formReceita.invalid ||
+            (imagemUrl.trim() !== '' && !imagemUrlValida)
+          "
+        >
+          {{ carregandoSubmissao ? 'A submeter receita...' : 'Submeter receita' }}
+        </button>
+
+      </div>
+
+    </form>
+
+  </main>
+
+  <footer>
+    <p>© 2026 CozinhaDigital - Todos os direitos reservados.</p>
+  </footer>
+
+</div>

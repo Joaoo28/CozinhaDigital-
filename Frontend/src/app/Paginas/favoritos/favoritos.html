@@ -1,0 +1,117 @@
+
+<div class="pagina-favoritos">
+
+  <header class="cabecalho">
+    <a routerLink="/" class="logo">CozinhaDigital 🍴</a>
+    <a routerLink="/area-pessoal" class="voltar">
+      ← Área Pessoal
+    </a>
+  </header>
+
+  <main class="conteudo">
+
+    <div class="titulo">
+      <span>A MINHA CONTA</span>
+      <h1>♥ As minhas receitas favoritas</h1>
+      <p>Todas as receitas que guardaste num só lugar.</p>
+    </div>
+
+    @if (carregando) {
+      <p class="mensagem">A carregar as tuas receitas favoritas...</p>
+    }
+
+    @if (erro) {
+      <p class="erro">{{ erro }}</p>
+    }
+
+    @if (!carregando && !erro && favoritos.length === 0) {
+      <div class="sem-favoritos">
+        <span>♡</span>
+        <h2>Ainda não tens favoritos!</h2>
+        <p>Explora as nossas receitas e guarda as tuas preferidas.</p>
+        <a routerLink="/" class="botao">
+          Descobrir receitas
+        </a>
+      </div>
+    }
+
+    <div class="lista-favoritos">
+
+      @for (favorito of favoritos; track favorito.id) {
+        @if (favorito.receita; as receita) {
+
+          <article class="cartao-favorito">
+
+            <div class="imagem-cartao">
+
+              @if (receita.imagemUrl) {
+                <img
+                  [src]="receita.imagemUrl"
+                  [alt]="'Fotografia de ' + receita.nome"
+                  (error)="($event.target).style.display='none'"
+                >
+              } @else {
+                <span class="imagem-alternativa">🍽️</span>
+              }
+
+              <span class="coracao">♥</span>
+
+            </div>
+
+            <div class="conteudo-cartao">
+
+              <h2>{{ receita.nome }}</h2>
+
+              <p class="descricao">
+                {{ receita.descricao }}
+              </p>
+
+              <div class="informacoes">
+                <span>⭐ {{ receita.dificuldade }}</span>
+                <span>🕒 {{ receita.duracaoMinutos }} min</span>
+              </div>
+
+              <span class="categoria">
+                {{ receita.categoria || 'Sem categoria' }}
+              </span>
+
+              <div class="acoes">
+
+                <a
+                  [routerLink]="['/receitas', favorito.receitaId]"
+                  class="botao-ver"
+                >
+                  Ver receita
+                </a>
+
+                <button
+                  type="button"
+                  class="botao-remover"
+                  (click)="removerFavorito(favorito.receitaId)"
+                  [disabled]="favoritosEmAtualizacao.has(favorito.receitaId)"
+                >
+                  {{
+                    favoritosEmAtualizacao.has(favorito.receitaId)
+                    ? 'A remover...'
+                    : '♥ Remover'
+                  }}
+                </button>
+
+              </div>
+
+            </div>
+
+          </article>
+
+        }
+      }
+
+    </div>
+
+  </main>
+
+  <footer>
+    <p>© 2026 CozinhaDigital - Todos os direitos reservados.</p>
+  </footer>
+
+</div>

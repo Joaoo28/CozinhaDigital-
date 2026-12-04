@@ -1,0 +1,418 @@
+
+.container-detalhes {
+  max-width: 1150px;
+  margin: 35px auto;
+  padding: 0 25px;
+  box-sizing: border-box;
+}
+
+.voltar {
+  display: inline-block;
+  margin-bottom: 25px;
+  color: #26734d;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.voltar:hover {
+  text-decoration: underline;
+}
+
+.detalhes {
+  background: #ffffff;
+  padding: 35px;
+  border-radius: 18px;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.07);
+}
+
+.cabecalho-receita {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 35px;
+  align-items: center;
+}
+
+.imagem-detalhe {
+  width: 100%;
+  height: 390px;
+  overflow: hidden;
+  border-radius: 15px;
+}
+
+.imagem-detalhe img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+}
+
+.imagem-sem-fotografia {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: #f1f3f1;
+  color: #777;
+}
+
+.imagem-sem-fotografia span {
+  font-size: 55px;
+}
+
+.informacoes-principais h1 {
+  margin: 12px 0 22px;
+  color: #245c3b;
+  font-size: 36px;
+  line-height: 1.2;
+}
+
+.etiqueta {
+  color: #287348;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.classificacao {
+  margin-bottom: 25px;
+}
+
+.titulo-classificacao {
+  display: block;
+  color: #555;
+  font-weight: 600;
+  margin-bottom: 5px;
+}
+
+.estrelas-media {
+  font-size: 27px;
+  color: #d5d5d5;
+  letter-spacing: 2px;
+}
+
+.estrelas-media .ativa {
+  color: #e5a000;
+}
+
+.classificacao p {
+  margin: 5px 0 0;
+  color: #777;
+}
+
+.classificacao p strong {
+  color: #245c3b;
+}
+
+.informacoes {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+  padding: 18px;
+  background: #f1f7f2;
+  border-radius: 12px;
+}
+
+.informacoes div {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.informacoes span {
+  color: #777;
+}
+
+.informacoes strong {
+  color: #345b43;
+  text-align: right;
+}
+
+.secao-descricao {
+  margin-top: 35px;
+  padding: 25px 0;
+  border-top: 1px solid #e8e8e8;
+  border-bottom: 1px solid #e8e8e8;
+}
+
+.detalhes h2 {
+  color: #245c3b;
+  margin-top: 0;
+  margin-bottom: 18px;
+}
+
+.detalhes h3 {
+  color: #245c3b;
+  margin-bottom: 15px;
+}
+
+.descricao,
+.preparacao {
+  line-height: 1.8;
+  color: #555;
+  white-space: pre-line;
+  margin-bottom: 0;
+}
+
+.conteudo-receita {
+  display: grid;
+  grid-template-columns: 0.8fr 1.2fr;
+  gap: 35px;
+  margin-top: 35px;
+}
+
+.secao-ingredientes {
+  padding: 25px;
+  background: #f5f8f5;
+  border-radius: 14px;
+}
+
+.secao-ingredientes ul {
+  padding-left: 22px;
+  line-height: 2;
+  color: #555;
+}
+
+.secao-preparacao {
+  padding: 25px 0;
+}
+
+.secao-avaliacoes,
+.secao-comentarios {
+  margin-top: 40px;
+  padding-top: 30px;
+  border-top: 1px solid #e5e5e5;
+}
+
+.formulario-avaliacao,
+.formulario-comentario {
+  margin-top: 20px;
+  padding: 22px;
+  background: #fafafa;
+  border: 1px solid #e8e8e8;
+  border-radius: 14px;
+}
+
+.seletor-estrelas {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.estrela-botao {
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: #ccc;
+  font-size: 38px;
+  cursor: pointer;
+}
+
+.estrela-botao:hover,
+.estrela-botao.selecionada {
+  color: #e5a000;
+}
+
+.formulario-comentario label {
+  display: block;
+  margin-bottom: 10px;
+  font-weight: 600;
+}
+
+.formulario-comentario textarea {
+  width: 100%;
+  padding: 14px;
+  border: 1px solid #d5d5d5;
+  border-radius: 10px;
+  resize: vertical;
+  font: inherit;
+  margin-bottom: 15px;
+  box-sizing: border-box;
+}
+
+.formulario-comentario textarea:focus {
+  outline: none;
+  border-color: #39845a;
+  box-shadow: 0 0 0 3px rgba(57, 132, 90, 0.12);
+}
+
+.botao-publicar {
+  padding: 11px 22px;
+  border: none;
+  border-radius: 9px;
+  background: #287348;
+  color: #ffffff;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.botao-publicar:hover:not(:disabled) {
+  background: #1d5937;
+}
+
+.botao-publicar:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.lista-comentarios {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  margin-top: 25px;
+}
+
+.cartao-comentario {
+  padding: 18px;
+  background: #f8faf8;
+  border: 1px solid #e5eae5;
+  border-radius: 12px;
+}
+
+.cabecalho-comentario {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.cabecalho-comentario strong {
+  color: #245c3b;
+}
+
+.cabecalho-comentario span {
+  color: #888;
+  font-size: 13px;
+}
+
+.cartao-comentario p {
+  margin: 0;
+  line-height: 1.6;
+  white-space: pre-line;
+}
+
+.mensagem {
+  margin-top: 12px;
+  font-weight: 500;
+}
+
+.mensagem.erro {
+  color: #c0392b;
+}
+
+.mensagem.sucesso {
+  color: #287348;
+}
+
+
+@media (max-width: 768px) {
+  .container-detalhes {
+    margin: 15px auto;
+    padding: 0 12px;
+  }
+
+  .detalhes {
+    padding: 20px;
+  }
+
+  .cabecalho-receita,
+  .conteudo-receita {
+    grid-template-columns: 1fr;
+  }
+
+  .imagem-detalhe {
+    height: 280px;
+  }
+
+  .informacoes-principais h1 {
+    font-size: 28px;
+  }
+
+  .conteudo-receita {
+    gap: 15px;
+  }
+}
+
+.cartao-comentario {
+  position: relative;
+}
+
+.cabecalho-comentario {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.dados-autor-comentario {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.menu-moderacao {
+  position: relative;
+  flex-shrink: 0;
+}
+
+.botao-tres-pontos {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  color: inherit;
+  font-size: 25px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.botao-tres-pontos:hover {
+  background: rgba(0, 0, 0, 0.08);
+}
+
+.opcoes-moderacao {
+  position: absolute;
+  top: 38px;
+  right: 0;
+  z-index: 10;
+  min-width: 190px;
+  padding: 6px;
+  background: white;
+  border: 1px solid #e5e5e5;
+  border-radius: 8px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
+}
+
+.opcoes-moderacao button {
+  display: block;
+  width: 100%;
+  padding: 10px;
+  border: none;
+  border-radius: 5px;
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+}
+
+.opcoes-moderacao button:hover {
+  background: #f3f3f3;
+}
+
+.opcoes-moderacao button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.opcao-eliminar {
+  color: #c62828;
+}
+
+.opcao-bloquear {
+  color: #9a5700;
+}

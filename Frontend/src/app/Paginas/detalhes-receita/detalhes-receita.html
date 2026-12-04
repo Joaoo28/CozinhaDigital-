@@ -1,0 +1,258 @@
+<div class="container-detalhes">
+
+  <a routerLink="/" class="voltar">← Voltar à página inicial</a>
+
+  @if (carregando) {
+    <p>A carregar receita...</p>
+  }
+
+  @if (erro) {
+    <p class="mensagem erro">{{ erro }}</p>
+  }
+
+  @if (receita; as r) {
+    <article class="detalhes">
+
+      <div class="cabecalho-receita">
+
+        <div class="imagem-detalhe">
+          @if (r.imagemUrl) {
+            <img [src]="r.imagemUrl" [alt]="'Fotografia de ' + r.nome">
+          } @else {
+            <div class="imagem-sem-fotografia">
+              <span>🍽️</span>
+              <p>Sem fotografia disponível</p>
+            </div>
+          }
+        </div>
+
+        <div class="informacoes-principais">
+
+          <span class="etiqueta">RECEITA</span>
+
+          <h1>{{ r.nome }}</h1>
+
+          <div class="classificacao">
+            <span class="titulo-classificacao">Classificação</span>
+
+            <div class="estrelas-media">
+              @for (estrela of [1, 2, 3, 4, 5]; track estrela) {
+                <span [class.ativa]="estrela <= mediaAvaliacoes">★</span>
+              }
+            </div>
+
+            <p>
+              <strong>{{ mediaFormatada }}</strong>
+              ({{ avaliacoes.length }})
+            </p>
+          </div>
+
+          <div class="informacoes">
+            <div>
+              <span>Categoria</span>
+              <strong>{{ r.categoria?.nome || 'Sem categoria' }}</strong>
+            </div>
+
+            <div>
+              <span>Dificuldade</span>
+              <strong>{{ r.dificuldade }}</strong>
+            </div>
+
+            <div>
+              <span>Duração</span>
+              <strong>{{ r.duracaoMinutos }} minutos</strong>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+
+      <section class="secao-descricao">
+        <h2>Descrição</h2>
+        <p class="descricao">{{ r.descricao }}</p>
+      </section>
+
+      <div class="conteudo-receita">
+
+        <section class="secao-ingredientes">
+          <h2>Ingredientes</h2>
+
+          @if (r.ingredientes && r.ingredientes.length > 0) {
+            <ul>
+              @for (item of r.ingredientes; track item.id) {
+                <li>
+                  {{ item.quantidade }} {{ item.unidade }}
+                  - {{ item.ingrediente?.nome }}
+                </li>
+              }
+            </ul>
+          } @else { 
+            <p>Sem ingredientes disponíveis.</p>
+          }
+        </section>
+
+        <section class="secao-preparacao">
+          <h2>Modo de preparação</h2>
+          <p class="preparacao">{{ r.modoPreparacao }}</p>
+        </section>
+
+      </div>
+
+      <section class="secao-avaliacoes">
+        <h2>Avaliações</h2>
+
+        <div class="formulario-avaliacao">
+          <h3>Avalia esta receita</h3>
+
+          @if (estaAutenticado) {
+            <div class="seletor-estrelas">
+              @for (estrela of [1, 2, 3, 4, 5]; track estrela) {
+                <button
+                  type="button"
+                  class="estrela-botao"
+                  [class.selecionada]="estrela <= classificacaoSelecionada"
+                  [attr.aria-label]="'Classificar com ' + estrela + ' estrelas'"
+                  (click)="selecionarClassificacao(estrela)">
+                  ★
+                </button>
+              }
+            </div>
+
+            <button
+              type="button"
+              class="botao-publicar"
+              [disabled]="enviandoAvaliacao || classificacaoSelecionada === 0"
+              (click)="publicarAvaliacao()">
+              {{ enviandoAvaliacao ? 'A enviar...' : 'Enviar avaliação' }}
+            </button>
+          } @else {
+            <p>Inicia sessão para poderes avaliar esta receita.</p>
+          }
+
+          @if (erroAvaliacao) {
+            <p class="mensagem erro">{{ erroAvaliacao }}</p>
+          }
+
+          @if (sucessoAvaliacao) {
+            <p class="mensagem sucesso">{{ sucessoAvaliacao }}</p>
+          }
+        </div>
+      </section>
+
+      <section class="secao-comentarios">
+        <h2>Comentários</h2>
+
+        @if (estaAutenticado) {
+          <div class="formulario-comentario">
+            <label for="textoComentario">Escreve o teu comentário</label>
+
+            <textarea
+              id="textoComentario"
+              name="textoComentario"
+              [(ngModel)]="textoComentario"
+              rows="4"
+              maxlength="1000"
+              placeholder="Partilha a tua opinião sobre esta receita...">
+            </textarea>
+
+            <button
+              type="button"
+              class="botao-publicar"
+              [disabled]="enviandoComentario || !textoComentario.trim()"
+              (click)="publicarComentario()">
+              {{ enviandoComentario ? 'A publicar...' : 'Publicar comentário' }}
+            </button>
+          </div>
+        } @else {
+          <p>Inicia sessão para poderes comentar esta receita.</p>
+        }
+
+        @if (erroComentario) {
+          <p class="mensagem erro">{{ erroComentario }}</p>
+        }
+
+        @if (sucessoComentario) {
+          <p class="mensagem sucesso">{{ sucessoComentario }}</p>
+        }
+
+        @if (mensagemModeracao) {
+          <p class="mensagem sucesso">{{ mensagemModeracao }}</p>
+        }
+
+        @if (erroModeracao) {
+          <p class="mensagem erro">{{ erroModeracao }}</p>
+        }
+
+        <div class="lista-comentarios">
+
+          @if (carregandoComentarios) {
+            <p>A carregar comentários...</p>
+          }
+
+          @if (!carregandoComentarios && comentarios.length === 0) {
+            <p>Ainda não existem comentários. Sê o primeiro a comentar!</p>
+          }
+
+          @for (comentario of comentarios; track comentario.id) {
+            <article class="cartao-comentario">
+
+              <div class="cabecalho-comentario">
+
+                <div class="dados-autor-comentario">
+                  <strong>{{ comentario.utilizador?.nome || 'Utilizador' }}</strong>
+                  <span>{{ comentario.dataCriacao | date:'dd/MM/yyyy HH:mm' }}</span>
+                </div>
+
+                @if (estaAdministrador) {
+                  <div class="menu-moderacao">
+
+                    <button
+                      type="button"
+                      class="botao-tres-pontos"
+                      aria-label="Opções do comentário"
+                      [attr.aria-expanded]="comentarioMenuAbertoId === comentario.id"
+                      [disabled]="moderacaoEmCurso"
+                      (click)="$event.stopPropagation(); alternarMenuComentario(comentario.id)">
+                      ⋮
+                    </button>
+
+                    @if (comentarioMenuAbertoId === comentario.id) {
+                      <div class="opcoes-moderacao">
+
+                        <button
+                          type="button"
+                          class="opcao-eliminar"
+                          [disabled]="moderacaoEmCurso"
+                          (click)="$event.stopPropagation(); eliminarComentario(comentario)">
+                          {{ moderacaoEmCurso ? 'A processar...' : 'Eliminar comentário' }}
+                        </button>
+
+                        <button
+                          type="button"
+                          class="opcao-bloquear"
+                          [disabled]="moderacaoEmCurso || !comentario.utilizador?.id"
+                          (click)="$event.stopPropagation(); bloquearAutorComentario(comentario)">
+                          {{ moderacaoEmCurso ? 'A processar...' : 'Bloquear utilizador' }}
+                        </button>
+
+                      </div>
+                    }
+
+                  </div>
+                }
+
+              </div>
+
+              <p>{{ comentario.texto }}</p>
+
+            </article>
+          }
+
+        </div>
+      </section>
+
+    </article>
+  }
+
+</div>

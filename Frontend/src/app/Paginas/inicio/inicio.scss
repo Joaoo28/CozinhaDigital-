@@ -1,0 +1,276 @@
+
+* {
+  box-sizing: border-box;
+}
+
+.container {
+  width: 90%;
+  max-width: 1100px;
+  margin: auto;
+}
+
+.cabecalho {
+  background-color: #315c45;
+  color: white;
+  padding: 18px 0;
+}
+
+.cabecalho .container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.cabecalho h2 {
+  margin: 0;
+  font-weight: bold;
+}
+
+nav {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  transition: 0.2s;
+}
+
+nav a:hover {
+  text-decoration: underline;
+}
+
+nav .link-utilizador,
+nav .link-submeter {
+  background-color: #edf3e9;
+  color: #315c45;
+  padding: 10px 15px;
+  border-radius: 20px;
+  font-weight: bold;
+  text-decoration: none;
+  transition: 0.2s;
+}
+
+nav .link-utilizador {
+  padding: 10px 16px;
+}
+
+nav .link-utilizador:hover,
+nav .link-submeter:hover {
+  background-color: #dce9d9;
+}
+
+nav .link-entrar {
+  color: white;
+  font-weight: 600;
+}
+
+.inicio {
+  background-color: #edf3e9;
+  text-align: center;
+  padding: 65px 15px;
+}
+
+.inicio h1 {
+  color: #315c45;
+  font-size: 36px;
+  font-weight: bold;
+}
+
+.inicio p {
+  color: #666;
+}
+
+.pesquisa {
+  display: block;
+  width: 100%;
+  max-width: 400px;
+  padding: 12px;
+  margin: 25px auto 15px;
+  border-radius: 6px;
+}
+
+.pesquisa:focus {
+  border-color: #578851;
+  box-shadow: 0 0 0 0.2rem #57885130;
+}
+
+.receitas {
+  background-color: #ffffff;
+  padding: 45px 0;
+  text-align: center;
+}
+
+.receitas h2 {
+  color: #315c45;
+  font-size: 28px;
+  font-weight: bold;
+  margin-bottom: 25px;
+}
+
+.receitas .lista-receitas {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 300px));
+  justify-content: center;
+  align-items: stretch;
+  gap: 32px;
+  width: 100%;
+  margin: 35px auto 0;
+}
+
+.receitas .cartao {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  background-color: #ffffff;
+  border: 1px solid #e1e8e1;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 3px 10px #00000012;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.receitas .cartao:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 7px 18px #00000018;
+}
+
+.topo-cartao {
+  position: relative;
+  flex-shrink: 0;
+}
+
+.link-imagem {
+  display: block;
+  text-decoration: none;
+}
+
+.imagem-receita {
+  width: 100%;
+  height: 190px;
+  padding: 0;
+  overflow: hidden;
+  background-color: #edf3e9;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 55px;
+}
+
+.imagem-receita img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.3s;
+}
+
+.link-imagem:hover .imagem-receita img {
+  transform: scale(1.05);
+}
+
+.botao-favorito {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 42px;
+  height: 42px;
+  border: none;
+  border-radius: 50%;
+  background-color: white;
+  color: #777;
+  font-size: 27px;
+  cursor: pointer;
+  box-shadow: 0 2px 6px #00000015;
+  transition: 0.2s;
+}
+
+.botao-favorito:hover {
+  transform: scale(1.12);
+}
+
+.botao-favorito.favorito-ativo {
+  color: #e05252;
+}
+
+.botao-favorito:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.cartao .card-body {
+  padding: 16px;
+  text-align: center;
+}
+
+.cartao .card-title {
+  margin: 0;
+}
+
+.link-nome-receita {
+  color: #315c45;
+  font-size: 19px;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.link-nome-receita:hover {
+  color: #578851;
+  text-decoration: underline;
+}
+
+.alert {
+  border-radius: 8px;
+  text-align: center;
+}
+
+footer {
+  background-color: #578851;
+  color: white;
+  text-align: center;
+  padding: 18px;
+}
+
+footer p {
+  margin: 0;
+}
+
+@media (max-width: 767px) {
+  .cabecalho .container {
+    flex-direction: column;
+  }
+
+  .inicio {
+    padding: 45px 15px;
+  }
+
+  .inicio h1 {
+    font-size: 28px;
+  }
+
+  nav {
+    justify-content: center;
+    gap: 12px;
+  }
+
+  .receitas {
+    padding: 30px 0;
+  }
+
+  .receitas .lista-receitas {
+    grid-template-columns: minmax(0, 300px);
+    gap: 25px;
+  }
+
+  .imagem-receita {
+    height: 180px;
+    font-size: 45px;
+  }
+}

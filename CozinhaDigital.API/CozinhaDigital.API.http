@@ -1,0 +1,6 @@
+@CozinhaDigital.API_HostAddress = http://localhost:5223
+
+GET {{CozinhaDigital.API_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

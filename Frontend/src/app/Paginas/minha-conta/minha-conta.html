@@ -1,0 +1,234 @@
+```html
+<div class="pagina-conta">
+
+  <header class="cabecalho">
+    <a routerLink="/" class="logo">CozinhaDigital 🍴</a>
+    <a routerLink="/area-pessoal" class="voltar">← Área Pessoal</a>
+  </header>
+
+  <main class="conteudo">
+
+    <div class="titulo">
+      <span>A MINHA CONTA</span>
+      <h1>Gerir conta</h1>
+      <p>Atualiza os teus dados pessoais e a tua palavra-passe.</p>
+    </div>
+
+    @if (carregando) {
+      <div class="alert alert-info" role="status">
+        A carregar os teus dados...
+      </div>
+    }
+
+    @if (erro) {
+      <div class="alert alert-danger" role="alert">
+        {{ erro }}
+      </div>
+    }
+
+    @if (perfil; as utilizador) {
+
+      <section class="cartao-conta card">
+
+        <div class="card-body">
+
+          <div class="utilizador">
+            <div class="avatar">👤</div>
+            <div>
+              <h2>Olá, {{ utilizador.nome }}!</h2>
+              <p>Os teus dados de conta.</p>
+            </div>
+          </div>
+
+          <div class="separador"></div>
+
+          <h3>Dados pessoais</h3>
+
+          <form #formPerfil="ngForm" (ngSubmit)="guardarPerfil()">
+
+            <div class="mb-3">
+              <label for="nome" class="form-label">Nome</label>
+
+              <input
+                id="nome"
+                type="text"
+                class="form-control"
+                name="nome"
+                [(ngModel)]="nome"
+                placeholder="O teu nome"
+                required
+                minlength="2"
+                #campoNome="ngModel"
+              >
+
+              @if (campoNome.invalid && campoNome.touched) {
+                <p class="text-danger mt-1 mb-0">
+                  O nome deve ter pelo menos 2 caracteres.
+                </p>
+              }
+            </div>
+
+            <div class="mb-3">
+              <label for="email" class="form-label">Email</label>
+
+              <input
+                id="email"
+                type="email"
+                class="form-control"
+                name="email"
+                [(ngModel)]="email"
+                placeholder="O teu email"
+                required
+                email
+                #campoEmail="ngModel"
+              >
+
+              @if (campoEmail.invalid && campoEmail.touched) {
+                <p class="text-danger mt-1 mb-0">
+                  Introduz um endereço de email válido.
+                </p>
+              }
+            </div>
+
+            @if (erroPerfil) {
+              <div class="alert alert-danger mt-3" role="alert">
+                {{ erroPerfil }}
+              </div>
+            }
+
+            @if (sucessoPerfil) {
+              <div class="alert alert-success mt-3" role="status">
+                {{ sucessoPerfil }}
+              </div>
+            }
+
+            <button
+              type="submit"
+              class="btn btn-success w-100"
+              [disabled]="guardarPerfilCarregando || formPerfil.invalid"
+            >
+              {{ guardarPerfilCarregando ? 'A guardar...' : 'Guardar alterações' }}
+            </button>
+
+          </form>
+
+        </div>
+      </section>
+
+      <section class="cartao-conta card mt-4">
+
+        <div class="card-body">
+
+          <h3>Alterar palavra-passe</h3>
+
+          <form #formPassword="ngForm" (ngSubmit)="alterarPassword()">
+
+            <div class="mb-3">
+              <label for="passwordAtual" class="form-label">
+                Palavra-passe atual
+              </label>
+
+              <input
+                id="passwordAtual"
+                type="password"
+                class="form-control"
+                name="passwordAtual"
+                [(ngModel)]="passwordAtual"
+                required
+                #campoPasswordAtual="ngModel"
+              >
+
+              @if (campoPasswordAtual.invalid && campoPasswordAtual.touched) {
+                <p class="text-danger mt-1 mb-0">
+                  A palavra-passe atual é obrigatória.
+                </p>
+              }
+            </div>
+
+            <div class="mb-3">
+              <label for="novaPassword" class="form-label">
+                Nova palavra-passe
+              </label>
+
+              <input
+                id="novaPassword"
+                type="password"
+                class="form-control"
+                name="novaPassword"
+                [(ngModel)]="novaPassword"
+                required
+                minlength="8"
+                #campoNovaPassword="ngModel"
+              >
+
+              @if (campoNovaPassword.invalid && campoNovaPassword.touched) {
+                <p class="text-danger mt-1 mb-0">
+                  A nova palavra-passe deve ter pelo menos 8 caracteres.
+                </p>
+              }
+            </div>
+
+            <div class="mb-3">
+              <label for="confirmarPassword" class="form-label">
+                Confirmar nova palavra-passe
+              </label>
+
+              <input
+                id="confirmarPassword"
+                type="password"
+                class="form-control"
+                name="confirmarPassword"
+                [(ngModel)]="confirmarPassword"
+                required
+                #campoConfirmarPassword="ngModel"
+              >
+
+              @if (campoConfirmarPassword.touched && confirmarPassword !== novaPassword) {
+                <p class="text-danger mt-1 mb-0">
+                  As palavras-passe não coincidem.
+                </p>
+              }
+            </div>
+
+            @if (erroPassword) {
+              <div class="alert alert-danger mt-3" role="alert">
+                {{ erroPassword }}
+              </div>
+            }
+
+            @if (sucessoPassword) {
+              <div class="alert alert-success mt-3" role="status">
+                {{ sucessoPassword }}
+              </div>
+            }
+
+            <button
+              type="submit"
+              class="btn btn-success w-100"
+              [disabled]="alterarPasswordCarregando || formPassword.invalid || novaPassword !== confirmarPassword"
+            >
+              {{ alterarPasswordCarregando ? 'A alterar...' : 'Alterar palavra-passe' }}
+            </button>
+
+          </form>
+
+        </div>
+      </section>
+
+      <button
+        type="button"
+        class="btn btn-outline-danger w-100 mt-4"
+        (click)="terminarSessao()"
+      >
+        Terminar sessão
+      </button>
+
+    }
+
+  </main>
+
+  <footer>
+    <p>© 2026 CozinhaDigital - Todos os direitos reservados.</p>
+  </footer>
+
+</div>

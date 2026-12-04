@@ -1,0 +1,77 @@
+
+<div class="pagina-area">
+
+  <header class="cabecalho">
+    <a routerLink="/" class="logo">CozinhaDigital 🍴</a>
+    <a routerLink="/" class="voltar">Voltar à página inicial</a>
+  </header>
+
+  <main class="conteudo">
+
+    <div class="titulo">
+      <span>A MINHA CONTA</span>
+      <h1>Área Pessoal</h1>
+      <p>Gere a tua conta e acede às tuas funcionalidades.</p>
+    </div>
+
+    @if (carregando) {
+      <p class="mensagem">A carregar os teus dados...</p>
+    }
+
+    @if (erro) {
+      <p class="erro">{{ erro }}</p>
+    }
+
+    @if (perfil; as utilizador) {
+
+      <div class="boas-vindas">
+        <div class="avatar">👤</div>
+        <div>
+          <h2>Olá, {{ utilizador.nome }}!</h2>
+          <p>Bem-vindo à tua área pessoal.</p>
+        </div>
+      </div>
+
+      <div class="cartoes-acesso">
+
+        <a routerLink="/minha-conta" class="cartao-acesso">
+          <div class="icone-conta">👤</div>
+          <h3>A minha conta</h3>
+          <p>Altera o teu nome, email e palavra-passe.</p>
+          <span>Gerir conta →</span>
+        </a>
+
+        <a routerLink="/favoritos" class="cartao-acesso">
+          <div class="icone-favoritos">♥</div>
+          <h3>Os meus favoritos</h3>
+          <p>Consulta todas as receitas que guardaste.</p>
+          <span>Ver favoritos →</span>
+        </a>
+
+        @if (utilizador.tipo === 'Administrador') {
+          <a
+            routerLink="/back-office"
+            class="cartao-acesso"
+          >
+            <div class="icone-admin">⚙️</div>
+            <h3>Painel de Administração</h3>
+            <p>Gere receitas, aprova submissões e administra os utilizadores.</p>
+            <span>Gerir plataforma →</span>
+          </a>
+        }
+
+      </div>
+
+      <button class="botao-sair" (click)="terminarSessao()">
+        Terminar sessão
+      </button>
+
+    }
+
+  </main>
+
+  <footer>
+    <p>© 2026 CozinhaDigital - Todos os direitos reservados.</p>
+  </footer>
+
+</div>

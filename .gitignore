@@ -1,0 +1,14 @@
+
+.vs/
+**/bin/
+**/obj/
+Frontend/node_modules/
+Frontend/dist/
+Frontend/.angular/
+Frontend/coverage/
+.env
+.env.*
+!.env.example
+**/appsettings.Development.json
+
+**/*.csproj.user

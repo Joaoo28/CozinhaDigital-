@@ -1,0 +1,242 @@
+
+* {
+  box-sizing: border-box;
+}
+
+.pagina-submeter {
+  min-height: 100vh;
+  background-color: #edf3e9;
+  display: flex;
+  flex-direction: column;
+}
+
+.cabecalho {
+  background-color: white;
+  padding: 18px 6%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 2px 5px #00000010;
+}
+
+.logo {
+  color: #315c45;
+  font-size: 22px;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.voltar {
+  color: #315c45;
+  text-decoration: none;
+}
+
+.voltar:hover {
+  text-decoration: underline;
+}
+
+.conteudo {
+  width: 90%;
+  max-width: 800px;
+  margin: 40px auto;
+  flex: 1;
+}
+
+.titulo {
+  margin-bottom: 30px;
+}
+
+.titulo span {
+  color: #578851;
+  font-size: 13px;
+  font-weight: bold;
+}
+
+.titulo h1 {
+  color: #315c45;
+  font-size: 32px;
+  margin: 8px 0;
+}
+
+.titulo p {
+  color: #666;
+}
+
+.formulario {
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+}
+
+.secao-formulario {
+  background-color: white;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px #00000010;
+}
+
+.secao-formulario .card-body {
+  padding: 28px;
+}
+
+.secao-formulario h2 {
+  color: #315c45;
+  font-size: 21px;
+}
+
+.secao-formulario label {
+  display: block;
+  color: #444;
+  font-weight: 600;
+}
+
+.secao-formulario input,
+.secao-formulario select,
+.secao-formulario textarea {
+  width: 100%;
+  margin-bottom: 0;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font: inherit;
+  background-color: white;
+  color: #333;
+}
+
+.secao-formulario input:focus,
+.secao-formulario select:focus,
+.secao-formulario textarea:focus {
+  outline: 2px solid #9dbba3;
+  border-color: #315c45;
+  box-shadow: none;
+}
+
+.secao-formulario textarea {
+  resize: vertical;
+}
+
+.campo-imagem {
+  margin-bottom: 22px;
+}
+
+.campo-imagem .opcional {
+  color: #888;
+  font-size: 13px;
+  font-weight: normal;
+}
+
+.form-text {
+  margin-top: 6px;
+}
+
+.preview-imagem {
+  margin-top: 15px;
+  padding: 15px;
+  background-color: #edf3e9;
+  border-radius: 10px;
+}
+
+.preview-imagem p {
+  color: #315c45;
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+
+.preview-imagem img {
+  display: block;
+  width: 100%;
+  max-width: 350px;
+  max-height: 220px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.titulo-secao h2 {
+  margin-bottom: 5px;
+}
+
+.titulo-secao p {
+  color: #777;
+  font-size: 14px;
+  margin: 0;
+}
+
+.linha-ingrediente {
+  padding: 15px;
+  background-color: #f7faf6;
+  border: 1px solid #e1e9df;
+  border-radius: 8px;
+}
+
+.linha-ingrediente .campo {
+  min-width: 0;
+}
+
+.linha-ingrediente label {
+  margin-bottom: 8px;
+}
+
+.linha-ingrediente input,
+.linha-ingrediente select {
+  margin-bottom: 0;
+}
+
+.linha-ingrediente .btn {
+  min-height: 42px;
+}
+
+.rodape-formulario {
+  background-color: white;
+  padding: 25px;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px #00000010;
+}
+
+.rodape-formulario p {
+  color: #777;
+  font-size: 14px;
+}
+
+footer {
+  background-color: #578851;
+  color: white;
+  text-align: center;
+  padding: 18px;
+}
+
+footer p {
+  margin: 0;
+}
+
+@media (max-width: 600px) {
+  .cabecalho {
+    padding: 18px 5%;
+  }
+
+  .logo {
+    font-size: 18px;
+  }
+
+  .conteudo {
+    width: 92%;
+    margin: 25px auto;
+  }
+
+  .titulo h1 {
+    font-size: 27px;
+  }
+
+  .secao-formulario .card-body {
+    padding: 20px;
+  }
+
+  .linha-ingrediente {
+    padding: 12px;
+  }
+
+  .titulo-secao {
+    align-items: flex-start;
+  }
+
+  .preview-imagem img {
+    max-width: 100%;
+  }
+}

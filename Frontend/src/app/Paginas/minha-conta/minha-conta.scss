@@ -1,0 +1,194 @@
+
+* {
+  box-sizing: border-box;
+}
+
+.pagina-conta {
+  min-height: 100vh;
+  background-color: #edf3e9;
+  display: flex;
+  flex-direction: column;
+}
+
+.cabecalho {
+  background-color: white;
+  padding: 18px 6%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 2px 5px #00000010;
+}
+
+.logo {
+  color: #315c45;
+  font-size: 22px;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.voltar {
+  color: #315c45;
+  text-decoration: none;
+}
+
+.conteudo {
+  width: 90%;
+  max-width: 700px;
+  margin: 40px auto;
+  flex: 1;
+}
+
+.titulo {
+  margin-bottom: 25px;
+}
+
+.titulo span {
+  color: #52745e;
+  font-size: 13px;
+  font-weight: bold;
+}
+
+.titulo h1 {
+  color: #315c45;
+  font-size: 32px;
+  margin: 8px 0;
+}
+
+.titulo p {
+  color: #666;
+}
+
+.cartao-conta {
+  background-color: white;
+  padding: 30px;
+  border-radius: 10px;
+  margin-bottom: 25px;
+  box-shadow: 0 2px 8px #00000010;
+}
+
+.utilizador {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.avatar {
+  background-color: #edf3e9;
+  width: 55px;
+  height: 55px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 27px;
+}
+
+.utilizador h2 {
+  color: #315c45;
+  margin: 0 0 5px;
+  font-size: 21px;
+}
+
+.utilizador p {
+  color: #777;
+  margin: 0;
+}
+
+.separador {
+  border-top: 1px solid #eee;
+  margin: 25px 0;
+}
+
+.cartao-conta h3 {
+  color: #315c45;
+  margin: 0 0 20px;
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+}
+
+label {
+  margin-bottom: 7px;
+  font-weight: 600;
+  color: #444;
+}
+
+input {
+  padding: 12px;
+  margin-bottom: 18px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 15px;
+}
+
+input:focus {
+  outline: 2px solid #9dbba3;
+  border-color: #315c45;
+}
+
+form button,
+.botao-sair {
+  background-color: #315c45;
+  color: white;
+  border: none;
+  padding: 13px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 15px;
+}
+
+form button:hover,
+.botao-sair:hover {
+  background-color: #234532;
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.botao-sair {
+  width: 100%;
+  margin-bottom: 25px;
+}
+
+.erro {
+  color: #c62828;
+  margin: 0 0 15px;
+}
+
+.sucesso {
+  color: #287443;
+  margin: 0 0 15px;
+}
+
+.mensagem {
+  color: #666;
+}
+
+footer {
+  text-align: center;
+  padding: 20px;
+  color: #777;
+  font-size: 13px;
+}
+
+@media (max-width: 500px) {
+  .cabecalho {
+    padding: 18px 5%;
+  }
+
+  .logo {
+    font-size: 18px;
+  }
+
+  .cartao-conta {
+    padding: 22px;
+  }
+
+  .titulo h1 {
+    font-size: 27px;
+  }
+}

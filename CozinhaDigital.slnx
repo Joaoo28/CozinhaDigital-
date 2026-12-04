@@ -1,0 +1,7 @@
+<Solution>
+  <Project Path="CozinhaDigital.API/CozinhaDigital.API.csproj" />
+  <Project Path="CozinhaDigital.Data/CozinhaDigital.Data.csproj" />
+  <Project Path="CozinhaDigital.Models/CozinhaDigital.Models.csproj" />
+  <Project Path="CozinhaDigital.Services/CozinhaDigital.Services.csproj" Id="f2ac5ff0-fc90-4bed-83ec-57d895d95ec1" />
+  <Project Path="CozinhaDigital.Tests/CozinhaDigital.Tests.csproj" Id="52b52271-29d4-4d80-b6ff-20e593507087" />
+</Solution>

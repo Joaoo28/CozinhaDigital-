@@ -1,0 +1,83 @@
+```html
+<div class="pagina-registo">
+
+  <div class="caixa-registo">
+
+    <h1>CozinhaDigital 🍴</h1>
+    <h2>Criar conta</h2>
+
+    <form #formRegisto="ngForm" (ngSubmit)="registar(formRegisto)">
+
+      <div class="mb-3">
+        <label for="nome" class="form-label">Nome</label>
+
+        <input
+          id="nome"
+          type="text"
+          class="form-control"
+          name="nome"
+          [(ngModel)]="nome"
+          placeholder="O teu nome"
+          required
+          minlength="2"
+          #campoNome="ngModel"
+        >
+
+        @if (campoNome.invalid && campoNome.touched) {
+          <p class="text-danger mt-1 mb-0">
+            O nome deve ter pelo menos 2 caracteres.
+          </p>
+        }
+      </div>
+
+      <div class="mb-3">
+        <label for="email" class="form-label">Email</label>
+
+        <input
+          id="email"
+          type="email"
+          class="form-control"
+          name="email"
+          [(ngModel)]="email"
+          placeholder="O teu email"
+          required
+          email
+          #campoEmail="ngModel"
+        >
+
+        @if (campoEmail.invalid && campoEmail.touched) {
+          <p class="text-danger mt-1 mb-0">
+            Introduz um endereço de email válido.
+          </p>
+        }
+      </div>
+
+      <div class="mb-3">
+        <label for="password" class="form-label">Palavra-passe</label>
+
+        <input
+          id="password"
+          type="password"
+          class="form-control"
+          name="password"
+          [(ngModel)]="password"
+          placeholder="Escolhe uma palavra-passe"
+          required
+          minlength="8"
+          #campoPassword="ngModel"
+        >
+
+        @if (campoPassword.invalid && campoPassword.touched) {
+          <p class="text-danger mt-1 mb-0">
+            A palavra-passe deve ter pelo menos 8 caracteres.
+          </p>
+        }
+      </div>
+
+      @if (erro) {
+        <div class="alert alert-danger mt-3" role="alert">
+          {{ erro }}
+        </div>
+      }
+
+     

@@ -1,0 +1,95 @@
+
+<div class="pagina-backoffice">
+
+  <header class="cabecalho">
+    <a routerLink="/" class="logo">CozinhaDigital 🍴</a>
+    <a routerLink="/back-office" class="voltar">Voltar ao painel</a>
+  </header>
+
+  <main class="conteudo">
+
+    <div class="titulo">
+      <span>PAINEL DE ADMINISTRAÇÃO</span>
+      <h1>Utilizadores bloqueados</h1>
+      <p>Consulta as contas bloqueadas e gere o acesso dos utilizadores.</p>
+    </div>
+
+    <div class="resumo">
+      <div>
+        <span>Total de utilizadores bloqueados</span>
+        <p>Contas que não podem utilizar funcionalidades reservadas a utilizadores autenticados.</p>
+      </div>
+      <strong>{{ utilizadores.length }}</strong>
+    </div>
+
+    @if (carregando) {
+      <p class="mensagem">A carregar utilizadores...</p>
+    }
+
+    @if (erro) {
+      <p class="erro" role="alert">{{ erro }}</p>
+    }
+
+    @if (sucesso) {
+      <p class="sucesso" role="status">{{ sucesso }}</p>
+    }
+
+    @if (!carregando && !erro && utilizadores.length === 0) {
+      <div class="sem-utilizadores">
+        <span>✓</span>
+        <h2>Não existem utilizadores bloqueados!</h2>
+        <p>De momento, todas as contas estão desbloqueadas.</p>
+      </div>
+    }
+
+    @if (utilizadores.length > 0) {
+      <section class="secao-lista">
+
+        <h2>Lista de utilizadores</h2>
+
+        <div class="lista-utilizadores">
+
+          @for (utilizador of utilizadores; track utilizador.id) {
+
+            <article class="cartao-utilizador">
+
+              <div class="informacoes-utilizador">
+                <div class="avatar">👤</div>
+
+                <div class="dados-utilizador">
+                  <span class="estado">Conta bloqueada</span>
+                  <h2>{{ utilizador.nome }}</h2>
+                  <p>{{ utilizador.email }}</p>
+                  <small>Tipo de conta: {{ utilizador.tipo }}</small>
+                </div>
+              </div>
+
+              <button
+                type="button"
+                class="botao-desbloquear"
+                [disabled]="utilizadoresEmDesbloqueio.has(utilizador.id)"
+                (click)="desbloquearUtilizador(utilizador)"
+              >
+                {{
+                  utilizadoresEmDesbloqueio.has(utilizador.id)
+                    ? 'A desbloquear...'
+                    : '✓ Desbloquear utilizador'
+                }}
+              </button>
+
+            </article>
+
+          }
+
+        </div>
+
+      </section>
+    }
+
+  </main>
+
+  <footer>
+    <p>© 2026 CozinhaDigital - Todos os direitos reservados.</p>
+  </footer>
+
+</div>
